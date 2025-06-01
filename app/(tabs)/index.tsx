@@ -89,7 +89,7 @@ export default function HomeScreen() {
       <View
         style={{
           position: 'absolute',
-          top: 0,
+          top: 10,
           left: 0,
           right: 0,
           alignItems: 'center',
@@ -102,7 +102,7 @@ export default function HomeScreen() {
           zIndex: 10,
         }}
       >
-        <Text style={[styles.texto, { fontSize: 28, fontWeight: 'bold' }]}>
+        <Text style={[styles.texto, { fontSize: 22 }]}>
           Elije: Piedra, Papel o Tijera!
         </Text>
       </View>
@@ -148,11 +148,11 @@ export default function HomeScreen() {
               paddingVertical: 6,
             }}
           >
-            <Text style={[styles.texto, { fontSize: 24, fontWeight: 'bold' }]}>
+            <Text style={[styles.texto, { fontSize: 24 }]}>
               Elejiste: {selected}
             </Text>
           </View>
-          {/* View con el botón y la imagen aleatoria */}
+          {/* View con el botón y la imagen aleatoria SIEMPRE visible */}
           <View style={{ marginTop: 16, alignItems: 'center' }}>
             <TouchableOpacity
               onPress={handleRandom}
@@ -167,39 +167,40 @@ export default function HomeScreen() {
                 marginBottom: 8,
               }}
             >
-              <Text style={[styles.texto, { fontSize: 16, fontWeight: 'bold' }]}>
+              <Text style={[styles.texto, { fontSize: 16 }]}>
                 Jugar contra la máquina
               </Text>
             </TouchableOpacity>
-            {showRandom && (
-              <View style={{ marginTop: 12 }}>
-                <Image
-                  source={images[randomIndex]}
-                  style={{
-                    width: 100,
-                    height: 70,
-                    borderWidth: 4,
-                    borderColor: 'black',
-                    borderRadius: 12,
-                  }}
-                />
-              </View>
-            )}
-            {/* Mensaje de resultado */}
-            {resultado !== '' && (
-              <View style={{ marginTop: 12 }}>
-                <Text style={[
-                  styles.texto,
-                  {
-                    fontSize: 20,
-                    fontWeight: 'bold',
-                    color: resultado === '¡Ganaste!' ? 'green' : resultado === 'Empate' ? 'orange' : 'red'
-                  }
-                ]}>
-                  {resultado}
-                </Text>
-              </View>
-            )}
+            <View style={{ marginTop: 12 }}>
+              <Image
+                source={images[randomIndex]}
+                style={{
+                  width: 100,
+                  height: 70,
+                  borderWidth: 4,
+                  borderColor: 'black',
+                  borderRadius: 12,
+                }}
+              />
+            </View>
+            {/* Mensaje de resultado o "¿Quién ganará?" */}
+            <View style={{ marginTop: 0 }}>
+              <Text style={[
+                styles.texto,
+                {
+                  fontSize: 25,
+                  color:
+                    resultado === '¡Ganaste!' ? 'red'
+                    : resultado === 'Empate' ? 'orange'
+                    : resultado === 'Perdiste' ? 'red'
+                    : '#222'
+                }
+              ]}>
+                {resultado !== ''
+                  ? resultado
+                  : '¿Quién ganará?'}
+              </Text>
+            </View>
           </View>
         </View>
       </View>
