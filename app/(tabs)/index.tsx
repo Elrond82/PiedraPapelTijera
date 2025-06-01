@@ -76,6 +76,7 @@ export default function HomeScreen() {
       setResultado(res);
       if (res === '¡Ganaste!') setP1((prev) => prev + 1);
       if (res === 'Perdiste') setCpu((prev) => prev + 1);
+      setSelected(''); // Limpia la selección para quitar el rojo
     }, 1000);
   };
 
@@ -110,7 +111,10 @@ export default function HomeScreen() {
         <View style={{ alignItems: 'center', gap: 12 }}>
           <TouchableOpacity
             onPress={() => handlePress(0)}
-            style={styles.roundedButton}
+            style={[
+              styles.roundedButton,
+              selected === 'tijera' && { backgroundColor: 'red' }
+            ]}
           >
             <Image
               source={require('../../assets/tijera.jpg')}
@@ -119,7 +123,10 @@ export default function HomeScreen() {
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => handlePress(1)}
-            style={styles.roundedButton}
+            style={[
+              styles.roundedButton,
+              selected === 'piedra' && { backgroundColor: 'red' }
+            ]}
           >
             <Image
               source={require('../../assets/piedra.jpg')}
@@ -128,7 +135,10 @@ export default function HomeScreen() {
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => handlePress(2)}
-            style={styles.roundedButton}
+            style={[
+              styles.roundedButton,
+              selected === 'papel' && { backgroundColor: 'red' }
+            ]}
           >
             <Image
               source={require('../../assets/papel.jpg')}
