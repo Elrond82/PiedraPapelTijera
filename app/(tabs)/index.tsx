@@ -46,19 +46,10 @@ export default function HomeScreen() {
     return null;
   }
 
-  const handlePress = (index: number) => {
-    setSelected(opciones[index]);
-    setShowRandom(false);
+  const handleGameLogic = (userChoice: string) => {
     setResultado('');
-    if (intervalId) {
-      clearInterval(intervalId);
-      setIntervalId(null);
-    }
-  };
-
-  const handleRandom = () => {
     setShowRandom(true);
-    setResultado('');
+
     let finalIndex = 0;
     const id = setInterval(() => {
       const idx = Math.floor(Math.random() * 3);
@@ -72,12 +63,18 @@ export default function HomeScreen() {
       setIntervalId(null);
       setShowRandom(true);
       const maquina = opciones[finalIndex];
-      const res = getResultado(selected, maquina);
+      const res = getResultado(userChoice, maquina);
       setResultado(res);
       if (res === '¡Ganaste!') setP1((prev) => prev + 1);
       if (res === 'Perdiste') setCpu((prev) => prev + 1);
-      setSelected(''); // Limpia la selección para quitar el rojo
+      setSelected(''); // Clear selection to remove red highlight
     }, 1000);
+  };
+
+  const handlePress = (index: number) => {
+    const userChoice = opciones[index];
+    setSelected(userChoice);
+    handleGameLogic(userChoice);
   };
 
   return (
@@ -90,7 +87,7 @@ export default function HomeScreen() {
       <View
         style={{
           position: 'absolute',
-          top: 10,
+          top: 38,
           left: 0,
           right: 0,
           alignItems: 'center',
@@ -164,23 +161,7 @@ export default function HomeScreen() {
           </View>
           {/* View con el botón y la imagen aleatoria SIEMPRE visible */}
           <View style={{ marginTop: 16, alignItems: 'center' }}>
-            <TouchableOpacity
-              onPress={handleRandom}
-              disabled={!selected}
-              style={{
-                borderWidth: 3,
-                borderColor: 'black',
-                borderRadius: 10,
-                paddingHorizontal: 16,
-                paddingVertical: 8,
-                backgroundColor: !selected ? '#ccc' : '#fff',
-                marginBottom: 8,
-              }}
-            >
-              <Text style={[styles.texto, { fontSize: 16 }]}>
-                Jugar contra la máquina
-              </Text>
-            </TouchableOpacity>
+            {/* The "Jugar contra la máquina" button is no longer needed */}
             <View style={{ marginTop: 12 }}>
               <Image
                 source={images[randomIndex]}
@@ -200,7 +181,7 @@ export default function HomeScreen() {
                 {
                   fontSize: 25,
                   color:
-                    resultado === '¡Ganaste!' ? 'red'
+                    resultado === '¡Ganaste!' ? 'green' // Changed to green for win
                     : resultado === 'Empate' ? 'orange'
                     : resultado === 'Perdiste' ? 'red'
                     : '#222'
