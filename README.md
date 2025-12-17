@@ -1,50 +1,31 @@
-# Welcome to your Expo app 👋
+# ✌️ Piedra, Papel o Tijera - React Native
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Una recreación moderna y divertida del clásico juego de manos, desarrollada con **React Native** y **Expo**. Este proyecto demuestra el manejo de lógica de juego en tiempo real, estados dinámicos y temporizadores para animaciones.
 
-## Get started
+## 📱 Características Principales
 
-1. Install dependencies
+* **Jugabilidad Interactiva:** Lógica completa de juego (Usuario vs CPU) con detección automática de ganador.
+* **Animación de CPU:** Efecto de "barajado" visual (`setInterval`) antes de que la máquina elija su jugada, añadiendo suspenso.
+* **Marcador en Vivo:** Sistema de puntaje persistente durante la sesión (P1 vs CPU).
+* **Feedback Visual:** Cambios de color en los textos según el resultado (Verde=Ganar, Rojo=Perder, Naranja=Empate) y resaltado de selección.
+* **Tipografía Personalizada:** Integración de fuentes de Google (`Permanent Marker`) para un estilo "sketch" o callejero.
 
-   ```bash
-   npm install
-   ```
+## 🛠 Tecnologías Utilizadas
 
-2. Start the app
+* **Core:** React Native, Expo SDK.
+* **Lenguaje:** TypeScript (Tipado estático en props y estados).
+* **Fuentes:** @expo-google-fonts/permanent-marker.
+* **Manejo de Estado:** React Hooks (`useState`).
+* **Lógica Asíncrona:** Manejo de `setInterval` y `setTimeout` para la secuencia de juego.
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Instalación y Uso
 
-In the output, you'll find options to open the app in a
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📂 Estructura del Código
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+El núcleo del juego se basa en una función lógica pura:
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```typescript
+function getResultado(usuario, maquina) {
+  // Lógica de comparación para determinar Ganador/Perdedor/Empate
+}
